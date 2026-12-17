@@ -1,0 +1,41 @@
+<Window x:Class="Shop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Магазин обуви" Width="1080" Height="740" MinWidth="780" MinHeight="480" WindowStartupLocation="CenterScreen" FontFamily="Times New Roman" FontSize="17" Foreground="#123329" Background="#F3F7F5">
+ <Grid>
+  <Border x:Name="SignIn" Width="410" VerticalAlignment="Center" Background="White" Padding="32" CornerRadius="12" BorderBrush="#7FFF00" BorderThickness="0,6,0,0">
+   <StackPanel>
+    <Image Name="Logo" Height="66"/>
+    <TextBlock Text="Магазин обуви" HorizontalAlignment="Center" FontSize="30" FontWeight="Bold" Margin="0,8,0,22"/>
+    <TextBlock Text="Логин"/><TextBox Name="Login" Margin="0,4,0,14"/>
+    <TextBlock Text="Пароль"/><PasswordBox Name="Password" Padding="6" Margin="0,4,0,4"/>
+    <TextBlock Name="Error" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,4"/>
+    <Button Content="Войти" Click="Authenticate" IsDefault="True"/>
+    <Button Name="Guest" Content="Войти как гость" Click="GuestClick" Background="#E1EEE8"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Name="Workspace" Visibility="Collapsed">
+   <DockPanel DockPanel.Dock="Top" Background="#103C31" LastChildFill="True">
+    <Button DockPanel.Dock="Right" Content="Выход" Click="Logout" Background="#E1EEE8" Margin="5,12,16,12"/>
+    <Button DockPanel.Dock="Right" Name="Switch" Click="Toggle" Margin="4,12"/>
+    <TextBlock Name="TitleLabel" FontSize="26" Foreground="White" FontWeight="Bold" Margin="20,16"/>
+    <TextBlock Name="Identity" Foreground="White" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   </DockPanel>
+   <WrapPanel DockPanel.Dock="Top" Margin="12,9,10,5">
+    <Button Content="Новый заказ" Click="CreateOrder"/>
+    <Button Name="Add" Content="Добавить товар" Click="CreateProduct"/>
+    <Button Content="Обновить" Click="Refresh" Background="White"/>
+   </WrapPanel>
+   <WrapPanel Name="Filters" DockPanel.Dock="Top" Margin="12,0,12,4">
+    <TextBlock Text="Поиск" VerticalAlignment="Center" Margin="6"/>
+    <TextBox Name="Search" Width="245" Margin="4" TextChanged="Filter"/>
+    <ComboBox Name="Supplier" Width="215" Margin="4" SelectionChanged="Filter"/>
+    <ComboBox Name="Sort" Width="208" Margin="4" SelectionChanged="Filter">
+      <ComboBoxItem>По умолчанию</ComboBoxItem><ComboBoxItem>Остаток ↑</ComboBoxItem><ComboBoxItem>Остаток ↓</ComboBoxItem>
+    </ComboBox>
+   </WrapPanel>
+   <TextBlock Name="Counter" DockPanel.Dock="Top" Margin="19,2,12,10"/>
+   <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" Padding="16,0,16,14">
+    <StackPanel Name="Cards"/>
+   </ScrollViewer>
+  </DockPanel>
+ </Grid>
+</Window>

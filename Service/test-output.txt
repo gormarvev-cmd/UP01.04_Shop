@@ -1,0 +1,4 @@
+Service started
+nCount = 1
+nCount = 2
+Service stopped

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(DemoService LANGUAGES CXX)
+add_executable(DemoService DemoService.cpp)
+target_compile_features(DemoService PRIVATE cxx_std_17)
+if(WIN32)
+  target_link_libraries(DemoService PRIVATE advapi32)
+endif()

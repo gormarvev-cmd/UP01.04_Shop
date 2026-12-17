@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WSUniversalLib</name>
+    </assembly>
+    <members>
+        <member name="T:WSUniversalLib.Calculation">
+            <summary>Расчёт объёма закупки с учётом логистических потерь.</summary>
+        </member>
+        <member name="M:WSUniversalLib.Calculation.GetQuantityForOrder(System.Int32,System.Int32,System.Int32,System.Single,System.Single)">
+            <summary>Возвращает объём закупки, округлённый вверх до целого.</summary>
+            <param name="categoryId">Категория товара (1 или 2).</param>
+            <param name="supplierId">Поставщик (1 или 2).</param>
+            <param name="count">Положительное количество товара.</param>
+            <param name="price">Цена за единицу до скидки.</param>
+            <param name="discount">Скидка в процентах от 0 до 100 включительно.</param>
+            <returns>Количество условных единиц или -1 при ошибке данных либо переполнении.</returns>
+        </member>
+    </members>
+</doc>

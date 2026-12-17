@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net8.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <Nullable>enable</Nullable>
+  <AssemblyName>Shop.Core</AssemblyName>
+ </PropertyGroup>
+ <ItemGroup>
+  <InternalsVisibleTo Include="Shop"/>
+  <InternalsVisibleTo Include="Checks"/>
+  <ProjectReference Include="../WSUniversalLib/src/WSUniversalLib.csproj"/>
+  <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.22"/>
+  <PackageReference Include="ExcelDataReader" Version="3.7.0"/>
+ </ItemGroup>
+</Project>
